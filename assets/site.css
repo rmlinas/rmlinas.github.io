@@ -449,8 +449,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 460; letter-spacing: -.035e
   transition: transform .7s var(--ease);
 }
 .feature-media, .archive-media, .oss-lead > a { aspect-ratio: 16 / 10; }
-.feature-media { aspect-ratio: 5 / 4; box-shadow: 0 24px 50px rgb(26 22 18 / .08); }
-.feature:first-child .feature-media img { object-position: left center; }
+.feature-media { box-shadow: 0 24px 50px rgb(26 22 18 / .08); }
+.feature-media img { object-position: top center; }
 .archive-card, .oss-lead, .feature { min-width: 0; }
 .feature-media:hover img, .archive-media:hover img, .oss-lead > a:hover img { transform: scale(1.035); }
 .feature-copy h3, .archive-copy h3, .book-copy h3, .oss-lead h3, .oss-list h3 {
@@ -568,6 +568,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 460; letter-spacing: -.035e
   min-width: 0;
 }
 .oss-lead img { object-position: top center; }
+.oss-lead img[src*="sequoia-plasma6"] { object-position: left top; }
 .oss-lead > div { padding: 20px 20px 24px; }
 .oss-lead h3 { color: var(--on-night); }
 .oss-catalog-head {
@@ -604,6 +605,36 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 460; letter-spacing: -.035e
   background: color-mix(in srgb, var(--night-raised) 88%, transparent);
   border: 1px solid rgb(246 240 230 / .1);
   color: var(--on-night);
+}
+.oss-card img {
+  display: block;
+  width: calc(100% + 36px);
+  max-width: none;
+  margin: -18px -18px 14px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  background: #161310;
+}
+.oss-card img[src*="flutter-radial-chart"],
+.oss-card img[src*="vue-product-variants"] {
+  object-fit: contain;
+  background: #f4efe6;
+}
+.oss-card img[src*="flutter-animated-curve"] {
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
+.oss-card img[src*="markdown-book-builder"] {
+  object-fit: cover;
+  background: #f4efe6;
+}
+.archive-media img { object-position: top center; }
+.archive-media img[src*="ametistas-2016"] {
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
 }
 .oss-card h3 {
   margin-top: 8px;
@@ -790,6 +821,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 460; letter-spacing: -.035e
   .oss-lead h3 { font-size: 1.45rem; }
   .oss-catalog { grid-template-columns: 1fr; gap: 10px; }
   .oss-card { padding: 16px; }
+  .oss-card img {
+    width: calc(100% + 32px);
+    margin: -16px -16px 12px;
+  }
   .oss-card h3 { font-size: 1.28rem; }
   .book-cover { min-height: 320px; }
   .footer-base { flex-direction: column; }
