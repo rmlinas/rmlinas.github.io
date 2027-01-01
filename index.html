@@ -14,8 +14,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js" defer></script>
+<link rel="preload" href="assets/hero-atelier.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/site.css?v=20270101d">
+<script src="assets/site.js?v=20270101c" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -37,6 +38,7 @@
       <a class="nav-out" href="https://github.com/rmlinas">GitHub</a>
     </nav>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <dialog class="menu-sheet" id="site-menu" aria-labelledby="menu-title">
@@ -67,12 +69,21 @@
         <a class="text-action" href="#projects">See the work</a>
         <a class="text-link" href="#books">Read the books</a>
       </p>
+      <figure class="hero-quote" id="motto">
+        <blockquote>
+          <p><span>Wisdom is knowing I am nothing.</span><span>Love is knowing I am everything.</span><span>And between the two my life moves.</span></p>
+        </blockquote>
+        <figcaption>Nisargadatta Maharaj</figcaption>
+      </figure>
     </div>
-    <figure class="hero-quote" id="motto">
-      <blockquote>
-        <p><span>Wisdom is knowing I am nothing.</span><span>Love is knowing I am everything.</span><span>And between the two my life moves.</span></p>
-      </blockquote>
-      <figcaption>Nisargadatta Maharaj</figcaption>
+    <figure class="hero-visual">
+      <a href="https://sielosmineralai.lt/">
+        <img src="assets/hero-atelier.webp" width="864" height="1152" alt="Morning light across amethyst, clear quartz, a lit candle and incense" fetchpriority="high">
+      </a>
+      <figcaption>
+        <span>Live shop</span>
+        <a href="https://sielosmineralai.lt/">Sielos Mineralai</a>
+      </figcaption>
     </figure>
   </section>
 
@@ -86,7 +97,7 @@
   <div id="content">
     <section id="projects" class="section" aria-labelledby="projects-h">
       <div class="section-head">
-        <p class="kicker">Selected work</p>
+        <p class="kicker"><span>01</span> Selected work</p>
         <h2 id="projects-h">Projects</h2>
         <p class="section-lead">Living shops, and older rooms of work.</p>
       </div>
@@ -230,13 +241,14 @@
     </section>
 
     <section id="development" class="section section-ink" aria-labelledby="development-heading">
+      <canvas class="oss-field" aria-hidden="true"></canvas>
       <div class="section-head">
-        <p class="kicker">Public tools</p>
+        <p class="kicker"><span>02</span> Public tools</p>
         <h2 id="development-heading">Open source</h2>
         <p class="section-lead">Small, inspectable tools. Commercial backends stay private; what can be shared is on GitHub.</p>
       </div>
 
-      <div class="oss-feature">
+      <div class="oss-feature" aria-label="Featured repositories">
         <article class="oss-lead" data-reveal>
           <a href="https://github.com/rmlinas/holo-commerce">
             <img src="assets/projects/holo-commerce.webp" width="1440" height="900" loading="lazy" alt="HOLO Commerce storefront with a synthetic catalog">
@@ -283,61 +295,106 @@
         </article>
       </div>
 
-      <ul class="oss-list">
+      <div class="oss-catalog-head">
+        <h3>Catalog</h3>
+        <p><span data-oss-count>11</span> public repositories</p>
+      </div>
+
+      <ul class="oss-catalog">
         <li data-reveal>
-          <div>
+          <a class="oss-card" href="https://github.com/rmlinas/work-telemetry">
+            <span class="meta">Python · MIT · CLI</span>
             <h3>Work Telemetry</h3>
-            <p>Local-first Python command and task telemetry with elapsed time, CPU and memory tracking. No runtime dependencies.</p>
-            <p class="meta">Python · MIT · CLI</p>
-          </div>
-          <a class="text-link" href="https://github.com/rmlinas/work-telemetry">Repository</a>
+            <p>Local-first command and task telemetry with elapsed time, CPU and memory tracking.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
         </li>
         <li data-reveal>
-          <div>
+          <a class="oss-card" href="https://github.com/rmlinas/sielos-mineralai-mcp">
+            <span class="meta">JavaScript · MIT · MCP</span>
             <h3>Sielos Mineralai MCP</h3>
-            <p>Public client integration and stdio bridge for AI assistants connecting to the shop’s live catalogue.</p>
-            <p class="meta">JavaScript · MIT · MCP</p>
-          </div>
-          <a class="text-link" href="https://github.com/rmlinas/sielos-mineralai-mcp">Repository</a>
+            <p>Public client bridge for AI assistants connecting to the shop’s live catalogue.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
         </li>
         <li data-reveal>
-          <div>
+          <a class="oss-card" href="https://github.com/rmlinas/mdx-repair">
+            <span class="meta">TypeScript · MIT · CLI</span>
             <h3>MDX Repair</h3>
-            <p>Parser-guided maintenance for MDX and Astro files. Dry-run diffs, conservative fixes and byte-preserving writes.</p>
-            <p class="meta">TypeScript · MIT · CLI</p>
-          </div>
-          <a class="text-link" href="https://github.com/rmlinas/mdx-repair">Repository</a>
+            <p>Parser-guided maintenance for MDX and Astro files, with dry-run diffs and conservative fixes.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
         </li>
         <li data-reveal>
-          <div>
+          <a class="oss-card" href="https://github.com/rmlinas/offgrid-power-planner">
+            <span class="meta">TypeScript · MIT · CLI</span>
             <h3>Off-grid Power Planner</h3>
             <p>Deterministic solar, battery and inverter sizing estimates with explicit AC/DC energy balance.</p>
-            <p class="meta">TypeScript · MIT · CLI</p>
-          </div>
-          <a class="text-link" href="https://github.com/rmlinas/offgrid-power-planner">Repository</a>
+            <span class="oss-card-go">Open repository</span>
+          </a>
         </li>
         <li data-reveal>
-          <div>
+          <a class="oss-card" href="https://github.com/rmlinas/store-ai-starter">
+            <span class="meta">Python · FastAPI · MIT</span>
             <h3>Store AI Starter</h3>
-            <p>Reusable FastAPI starter for catalogue search and human-approved AI admin actions.</p>
-            <p class="meta">Python · FastAPI · MIT</p>
-          </div>
-          <a class="text-link" href="https://github.com/rmlinas/store-ai-starter">Repository</a>
+            <p>FastAPI starter for catalogue search and human-approved AI admin actions.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
         </li>
         <li data-reveal>
-          <div>
+          <a class="oss-card" href="https://github.com/rmlinas/markdown-to-telegraph">
+            <span class="meta">JavaScript · MIT · Node.js</span>
+            <h3>Markdown to Telegraph</h3>
+            <p>Convert a short Markdown article into Telegraph nodes offline. Publishing stays a separate step.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="oss-card" href="https://github.com/rmlinas/grav-content-tools">
+            <span class="meta">Python · MIT · CLI</span>
+            <h3>Grav Content Tools</h3>
+            <p>Read a local Grav pages tree and list each page, route, title and draft flag as JSON.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="oss-card" href="https://github.com/rmlinas/markdown-book-builder">
+            <span class="meta">Python · MIT · CLI</span>
+            <h3>Markdown Book Builder</h3>
+            <p>Typeset a short Markdown file as a 6 × 9 inch PDF, or as an editable DOCX.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="oss-card" href="https://github.com/rmlinas/wasm-runtime-bench">
+            <span class="meta">JavaScript · MIT · WebAssembly</span>
+            <h3>WASM Runtime Bench</h3>
+            <p>Time a synchronous WebAssembly export and report percentiles, memory and the last result.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="oss-card" href="https://github.com/rmlinas/flutter-animated-curve">
+            <span class="meta">Dart · Flutter · MIT</span>
+            <h3>Flutter Animated Curve</h3>
+            <p>Draw a small gradient sparkline that reveals from left to right and respects reduced motion.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="oss-card" href="https://github.com/rmlinas/gridors">
+            <span class="meta">Earlier work</span>
             <h3>Gridors</h3>
-            <p>Published content and off-grid planning tools; the original repository is available.</p>
-            <p class="meta">Earlier work</p>
-          </div>
-          <a class="text-link" href="https://github.com/rmlinas/gridors">Repository</a>
+            <p>Published content and off-grid planning tools. The original repository is still available.</p>
+            <span class="oss-card-go">Open repository</span>
+          </a>
         </li>
       </ul>
     </section>
 
     <section id="books" class="section" aria-labelledby="books-heading">
       <div class="section-head">
-        <p class="kicker">Published 2026</p>
+        <p class="kicker"><span>03</span> Published 2026</p>
         <h2 id="books-heading">Books</h2>
       </div>
       <div class="book-list">
