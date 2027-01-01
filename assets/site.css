@@ -568,6 +568,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 460; letter-spacing: -.035e
   min-width: 0;
 }
 .oss-lead img { object-position: top center; }
+.oss-lead img[src*="sequoia-plasma6"] { object-position: left top; }
 .oss-lead > div { padding: 20px 20px 24px; }
 .oss-lead h3 { color: var(--on-night); }
 .oss-catalog-head {
@@ -630,6 +631,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 460; letter-spacing: -.035e
   background: #f4efe6;
 }
 .archive-media img { object-position: top center; }
+.archive-media img[src*="ametistas-2016"] {
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
 .oss-card h3 {
   margin-top: 8px;
   color: var(--on-night);
