@@ -108,9 +108,32 @@
     markCurrentSection();
   }
 
-  const catalog = document.querySelector('.oss-catalog');
-  const count = document.querySelector('[data-oss-count]');
-  if (catalog && count) count.textContent = String(catalog.children.length);
+  const ossItems = document.querySelectorAll('[data-oss-item]');
+  document.querySelectorAll('[data-oss-count]').forEach(node => {
+    node.textContent = String(ossItems.length);
+  });
+
+  const ossFilters = [...document.querySelectorAll('[data-oss-filter]')];
+  const ossGroups = [...document.querySelectorAll('[data-oss-group]')];
+  const applyOssFilter = (filter, scroll) => {
+    ossFilters.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.ossFilter === filter));
+    });
+    ossGroups.forEach(group => {
+      group.hidden = filter !== 'all' && group.dataset.ossGroup !== filter;
+    });
+    if (!scroll) return;
+    const target = filter === 'all'
+      ? document.getElementById('development')
+      : document.getElementById(`oss-${filter}`);
+    if (target) target.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  };
+  if (ossFilters.length && ossGroups.length) {
+    ossFilters.forEach(button => {
+      button.addEventListener('click', () => applyOssFilter(button.dataset.ossFilter, true));
+    });
+    if (mobile.matches) applyOssFilter('commerce', false);
+  }
 
   const field = document.querySelector('.oss-field');
   const fieldHost = document.getElementById('development');
