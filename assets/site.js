@@ -35,7 +35,10 @@
     if (event.target === sheet) closeMenu();
   });
   sheet.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', () => {
+      closeMenu();
+      header.classList.remove('is-hidden');
+    });
   });
   mobile.addEventListener('change', () => {
     if (!mobile.matches) closeMenu();
@@ -54,8 +57,19 @@
     if (y < lastY - 6) header.classList.remove('is-hidden');
     lastY = y;
   };
+  const progress = document.querySelector('.scroll-progress');
+  const updateProgress = () => {
+    if (!progress) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    progress.style.transform = `scaleX(${value})`;
+  };
+
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
   onScroll();
+  updateProgress();
 
   const reveals = document.querySelectorAll('[data-reveal]');
   if (reduceMotion.matches || !('IntersectionObserver' in window)) {
@@ -76,16 +90,21 @@
   const sections = navLinks
     .map(link => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const spy = new IntersectionObserver(entries => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      navLinks.forEach(link => link.removeAttribute('aria-current'));
-      if (!visible || window.scrollY < 120) return;
-      const current = navLinks.find(link => link.getAttribute('href') === `#${visible.target.id}`);
-      if (current) current.setAttribute('aria-current', 'true');
-    }, { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] });
-    sections.forEach(section => spy.observe(section));
+  const markCurrentSection = () => {
+    navLinks.forEach(link => link.removeAttribute('aria-current'));
+    if (window.scrollY < 120) return;
+    const marker = 140;
+    let current = null;
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= marker) current = section;
+    });
+    if (!current) return;
+    const link = navLinks.find(item => item.getAttribute('href') === `#${current.id}`);
+    if (link) link.setAttribute('aria-current', 'true');
+  };
+  if (sections.length) {
+    window.addEventListener('scroll', markCurrentSection, { passive: true });
+    window.addEventListener('resize', markCurrentSection);
+    markCurrentSection();
   }
 })();

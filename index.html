@@ -14,8 +14,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js" defer></script>
+<link rel="preload" href="assets/hero-atelier.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/site.css?v=20270101b">
+<script src="assets/site.js?v=20270101b" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -37,6 +38,7 @@
       <a class="nav-out" href="https://github.com/rmlinas">GitHub</a>
     </nav>
   </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <dialog class="menu-sheet" id="site-menu" aria-labelledby="menu-title">
@@ -67,12 +69,21 @@
         <a class="text-action" href="#projects">See the work</a>
         <a class="text-link" href="#books">Read the books</a>
       </p>
+      <figure class="hero-quote" id="motto">
+        <blockquote>
+          <p><span>Wisdom is knowing I am nothing.</span><span>Love is knowing I am everything.</span><span>And between the two my life moves.</span></p>
+        </blockquote>
+        <figcaption>Nisargadatta Maharaj</figcaption>
+      </figure>
     </div>
-    <figure class="hero-quote" id="motto">
-      <blockquote>
-        <p><span>Wisdom is knowing I am nothing.</span><span>Love is knowing I am everything.</span><span>And between the two my life moves.</span></p>
-      </blockquote>
-      <figcaption>Nisargadatta Maharaj</figcaption>
+    <figure class="hero-visual">
+      <a href="https://sielosmineralai.lt/">
+        <img src="assets/hero-atelier.webp" width="864" height="1152" alt="Morning light across amethyst, clear quartz, a lit candle and incense" fetchpriority="high">
+      </a>
+      <figcaption>
+        <span>Live shop</span>
+        <a href="https://sielosmineralai.lt/">Sielos Mineralai</a>
+      </figcaption>
     </figure>
   </section>
 
@@ -86,7 +97,7 @@
   <div id="content">
     <section id="projects" class="section" aria-labelledby="projects-h">
       <div class="section-head">
-        <p class="kicker">Selected work</p>
+        <p class="kicker"><span>01</span> Selected work</p>
         <h2 id="projects-h">Projects</h2>
         <p class="section-lead">Living shops, and older rooms of work.</p>
       </div>
@@ -231,7 +242,7 @@
 
     <section id="development" class="section section-ink" aria-labelledby="development-heading">
       <div class="section-head">
-        <p class="kicker">Public tools</p>
+        <p class="kicker"><span>02</span> Public tools</p>
         <h2 id="development-heading">Open source</h2>
         <p class="section-lead">Small, inspectable tools. Commercial backends stay private; what can be shared is on GitHub.</p>
       </div>
@@ -337,7 +348,7 @@
 
     <section id="books" class="section" aria-labelledby="books-heading">
       <div class="section-head">
-        <p class="kicker">Published 2026</p>
+        <p class="kicker"><span>03</span> Published 2026</p>
         <h2 id="books-heading">Books</h2>
       </div>
       <div class="book-list">

@@ -6,6 +6,7 @@ This site is static HTML, CSS and a small amount of JavaScript for the menu, hea
 
 ## Public asset sources
 
+- Portfolio hero photograph: an editorial still life made for this site, in the same visual world as the Sielos Mineralai shop
 - Sielos Mineralai showcase photograph: the shop’s own hero still life
 - Silent Fox homepage: captured from https://silentfox.space/ in January 2027
 - Against the Feed, original cover: https://silentfox.space/images/book/against-the-feed-fallback.jpg
